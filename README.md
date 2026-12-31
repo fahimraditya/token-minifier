@@ -8,6 +8,7 @@ Prompt berbahasa Indonesia sering dipecah jadi lebih banyak token daripada padan
 
 [![Coba langsung di browser](https://img.shields.io/badge/Coba_Langsung-Web_App-2438e8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://fahimraditya.github.io/token-minifier/)
 [![Download ekstensi Chrome](https://img.shields.io/badge/Download_Ekstensi-v0.1.0-10131a?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/fahimraditya/token-minifier/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0f8a57?style=for-the-badge)](LICENSE)
 
 Tidak perlu install, tidak perlu daftar, tidak perlu API key untuk mode Instant.
 
@@ -52,13 +53,15 @@ Di ekstensi, panggilan AI ke provider preset (OpenRouter, OpenAI, Groq, DeepSeek
 
 ## Kenapa bisa hemat token?
 
-Tokenizer BPE dioptimalkan untuk English. Permintaan yang sama sering terpecah jadi lebih banyak token kalau ditulis dalam Bahasa Indonesia. Contoh bawaan **Casual request**:
+Tokenizer BPE dioptimalkan untuk English. Permintaan yang sama sering terpecah jadi lebih banyak token kalau ditulis dalam Bahasa Indonesia. Ini hasil nyata dari tiga contoh prompt bawaan di mode Instant (`o200k_base`):
 
-| | Token (`o200k_base`) |
-|---|---:|
-| Prompt asli (Indonesia) | 40 |
-| Setelah Instant compression | 26 |
-| **Hemat** | **−35%** |
+![Grafik penghematan token: Casual request −35%, Coding task −30%, Verbose email −72%](docs/token-savings.svg)
+
+| Contoh prompt | Original | Compressed | Hemat |
+|---|---:|---:|---:|
+| Casual request | 40 | 26 | **−35%** |
+| Coding task | 67 | 47 | **−30%** |
+| Verbose email | 69 | 19 | **−72%** |
 
 Semakin panjang prompt dan semakin banyak basa-basinya, semakin terasa penghematannya. Hitungan hanya mencakup teks prompt, bukan overhead chat template.
 
@@ -157,6 +160,7 @@ extension/public/            # manifest.json, icons, favicon for the popup build
 scripts/package-extension.mjs
 vite.extension.config.ts
 docs/demo.gif
+docs/token-savings.svg
 docs/install/step-{1,2,3}.png
 ```
 
@@ -165,3 +169,7 @@ docs/install/step-{1,2,3}.png
 - Web app JS ≈ 85 KB gzip, CSS ≈ 8 KB gzip. Tokenizer ranks load on demand: `o200k_base` ≈ 2.3 MB raw (≈ 1.15 MB gzip), `cl100k_base` ≈ 1.1 MB raw (≈ 510 KB gzip).
 - Extension permissions: only host permissions for the four preset providers; no `tabs`, `activeTab`, or storage permissions. Prompts are not stored.
 - The extension is distributed as a ZIP asset on GitHub Releases, not through the Chrome Web Store. The workflow in `.github/workflows/deploy.yml` tests and deploys the web app to GitHub Pages on every push to `main`; it does not publish the extension.
+
+## License
+
+[MIT](LICENSE) © 2026 Fahim Raditya.

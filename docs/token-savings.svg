@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Penghematan token Token Minifier pada tiga contoh prompt</title>
+  <desc id="desc">Casual request: 40 menjadi 26 token, hemat 35 persen. Coding task: 67 menjadi 47 token, hemat 30 persen. Verbose email: 69 menjadi 19 token, hemat 72 persen. Mode Instant, tokenizer o200k_base.</desc>
+  <defs>
+    <linearGradient id="compressed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2438e8"/>
+      <stop offset="1" stop-color="#0e9f6e"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfcff"/>
+      <stop offset="1" stop-color="#eef2fb"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="650" rx="28" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="648.5" rx="27.25" fill="none" stroke="#dde3f0" stroke-width="1.5"/>
+  <circle cx="1140" cy="10" r="180" fill="#c7d2ff" opacity="0.32"/>
+  <circle cx="20" cy="650" r="170" fill="#9ff0c8" opacity="0.32"/>
+
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="64" y="68" font-size="32" font-weight="700" letter-spacing="-0.6" fill="#10131a">Berapa token yang dihemat?</text>
+    <text x="64" y="101" font-size="16" fill="#5a6378">Mode Instant · teks prompt saja · tokenizer o200k_base</text>
+
+    <g transform="translate(780, 58)">
+      <rect x="0" y="0" width="15" height="15" rx="4" fill="#10131a"/>
+      <text x="23" y="13" font-size="15" font-weight="600" fill="#2c3445">Original</text>
+      <rect x="112" y="0" width="15" height="15" rx="4" fill="url(#compressed)"/>
+      <text x="135" y="13" font-size="15" font-weight="600" fill="#2c3445">Compressed</text>
+    </g>
+
+    <line x1="64" y1="126" x2="1136" y2="126" stroke="#d9dfec" stroke-width="1.5"/>
+
+    <!-- Vertical guide lines: 0, 20, 40, 60 tokens; plot runs x=64..924 for 70 tokens -->
+    <g stroke="#dfe5f1" stroke-width="1" stroke-dasharray="4 6">
+      <line x1="64" y1="142" x2="64" y2="548"/>
+      <line x1="309.7" y1="142" x2="309.7" y2="548"/>
+      <line x1="555.4" y1="142" x2="555.4" y2="548"/>
+      <line x1="801.1" y1="142" x2="801.1" y2="548"/>
+    </g>
+
+    <!-- Row 1: Casual request 40 -> 26, -35% -->
+    <g>
+      <text x="64" y="176" font-size="21" font-weight="700" letter-spacing="-0.2" fill="#10131a">Casual request</text>
+      <rect x="982" y="150" width="154" height="38" rx="19" fill="#0f8a57"/>
+      <text x="1059" y="175" font-size="17" font-weight="700" text-anchor="middle" fill="#ffffff">−35% hemat</text>
+      <rect x="64" y="196" width="491.4" height="25" rx="8" fill="#10131a"/>
+      <text x="80" y="213.5" font-size="13.5" font-weight="600" fill="#ffffff">Original · 40 token</text>
+      <rect x="64" y="229" width="319.4" height="25" rx="8" fill="url(#compressed)"/>
+      <text x="80" y="246.5" font-size="13.5" font-weight="600" fill="#ffffff">Compressed · 26 token</text>
+    </g>
+
+    <!-- Row 2: Coding task 67 -> 47, -30% -->
+    <g>
+      <text x="64" y="320" font-size="21" font-weight="700" letter-spacing="-0.2" fill="#10131a">Coding task</text>
+      <rect x="982" y="294" width="154" height="38" rx="19" fill="#0f8a57"/>
+      <text x="1059" y="319" font-size="17" font-weight="700" text-anchor="middle" fill="#ffffff">−30% hemat</text>
+      <rect x="64" y="340" width="823.1" height="25" rx="8" fill="#10131a"/>
+      <text x="80" y="357.5" font-size="13.5" font-weight="600" fill="#ffffff">Original · 67 token</text>
+      <rect x="64" y="373" width="577.4" height="25" rx="8" fill="url(#compressed)"/>
+      <text x="80" y="390.5" font-size="13.5" font-weight="600" fill="#ffffff">Compressed · 47 token</text>
+    </g>
+
+    <!-- Row 3: Verbose email 69 -> 19, -72% -->
+    <g>
+      <text x="64" y="464" font-size="21" font-weight="700" letter-spacing="-0.2" fill="#10131a">Verbose email</text>
+      <rect x="982" y="438" width="154" height="38" rx="19" fill="#0f8a57"/>
+      <text x="1059" y="463" font-size="17" font-weight="700" text-anchor="middle" fill="#ffffff">−72% hemat</text>
+      <rect x="64" y="484" width="847.7" height="25" rx="8" fill="#10131a"/>
+      <text x="80" y="501.5" font-size="13.5" font-weight="600" fill="#ffffff">Original · 69 token</text>
+      <rect x="64" y="517" width="233.4" height="25" rx="8" fill="url(#compressed)"/>
+      <text x="80" y="534.5" font-size="13.5" font-weight="600" fill="#ffffff">Compressed · 19 token</text>
+    </g>
+
+    <line x1="64" y1="571" x2="1136" y2="571" stroke="#d9dfec" stroke-width="1.5"/>
+    <text x="64" y="601" font-size="14" fill="#5a6378">Tiga contoh prompt bawaan Token Minifier. Hitungan hanya teks prompt, bukan overhead chat template.</text>
+    <text x="1136" y="601" font-size="14" font-weight="600" text-anchor="end" fill="#2438e8">Coba promptmu sendiri →</text>
+  </g>
+</svg>
