@@ -2,6 +2,8 @@
 
 A static web playground that turns prompts into terse English and shows how many tokens you save, with no backend and no account.
 
+**Live demo:** https://fahimraditya.github.io/token-minifier/
+
 Paste a prompt, press **Compress prompt**, and get an editable English prompt plus a live token comparison from `js-tiktoken` (`o200k_base` and `cl100k_base`). It works offline in **Instant** mode, or with your own API key in **AI** mode.
 
 ## The token tax
