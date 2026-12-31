@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Token Minifier",
+  "version": "0.1.0",
+  "description": "Compress prompts into terse English before you send them, and see the token savings.",
+  "action": {
+    "default_title": "Token Minifier — compress prompt",
+    "default_popup": "index.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "host_permissions": [
+    "https://openrouter.ai/*",
+    "https://api.openai.com/*",
+    "https://api.groq.com/*",
+    "https://api.deepseek.com/*"
+  ]
+}

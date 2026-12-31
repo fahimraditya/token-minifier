@@ -59,6 +59,7 @@ const fieldClass =
   "rounded-xl border border-fog-300 bg-white px-3 py-2 text-sm text-ink-900 focus:border-ultra-500 focus:outline-none focus:ring-2 focus:ring-ultra-100";
 
 export default function Playground() {
+  const isExtension = import.meta.env.MODE === "extension";
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [sourceText, setSourceText] = useState("");
@@ -77,6 +78,14 @@ export default function Playground() {
 
   const abortRef = useRef<AbortController | null>(null);
   const copyTimer = useRef<number | undefined>(undefined);
+  const outputRef = useRef<HTMLElement>(null);
+
+  function revealResult() {
+    if (!isExtension) return;
+    window.requestAnimationFrame(() => {
+      outputRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
 
   useEffect(() => {
     let alive = true;
@@ -160,6 +169,7 @@ export default function Playground() {
         setResultFor(signature);
         setShowBreakdown(false);
         setCopied(false);
+        revealResult();
       } catch (caught) {
         if (caught instanceof LlmCompressionError) {
           if (caught.kind !== "aborted") setError(caught.message);
@@ -186,6 +196,7 @@ export default function Playground() {
       setResultFor(signature);
       setShowBreakdown(false);
       setCopied(false);
+      revealResult();
     } catch {
       setError("Could not compress this prompt. Try again.");
     } finally {
@@ -229,18 +240,32 @@ export default function Playground() {
   const iconButtonClass =
     "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-ink-700 transition-colors hover:bg-fog-100 hover:text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ultra-500 disabled:cursor-not-allowed disabled:opacity-40";
 
+  const brand = (
+    <>
+      <span className="grid size-8 place-items-center rounded-xl bg-ink-900 text-white">
+        <Scissors className="size-4" aria-hidden="true" />
+      </span>
+      <span className="text-base font-semibold tracking-tight">Token Minifier</span>
+    </>
+  );
+
   return (
-    <div className="min-h-dvh">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-6 sm:px-6">
-        <a
-          href="/"
-          className="flex items-center gap-2.5 rounded-xl text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ultra-500"
-        >
-          <span className="grid size-8 place-items-center rounded-xl bg-ink-900 text-white">
-            <Scissors className="size-4" aria-hidden="true" />
-          </span>
-          <span className="text-base font-semibold tracking-tight">Token Minifier</span>
-        </a>
+    <div className={isExtension ? "min-h-dvh w-[520px] max-w-full" : "min-h-dvh"}>
+      <header
+        className={`mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 ${
+          isExtension ? "pt-4" : "pt-6"
+        }`}
+      >
+        {isExtension ? (
+          <div className="flex items-center gap-2.5 text-ink-900">{brand}</div>
+        ) : (
+          <a
+            href="/"
+            className="flex items-center gap-2.5 rounded-xl text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ultra-500"
+          >
+            {brand}
+          </a>
+        )}
         <button
           type="button"
           onClick={() => setSettingsOpen(true)}
@@ -251,20 +276,28 @@ export default function Playground() {
         </button>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
-        <div className="max-w-2xl">
-          <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink-900 sm:text-5xl">
-            Cut the token tax.
-          </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-500 sm:text-lg">
-            Paste a prompt in your own language. Get terse English that costs fewer
-            tokens — without dropping constraints, code, or negations.
-          </p>
-        </div>
+      <main
+        className={`mx-auto w-full max-w-6xl px-4 sm:px-6 ${
+          isExtension ? "pb-6 pt-4" : "pb-16 pt-8 sm:pt-10"
+        }`}
+      >
+        {!isExtension && (
+          <div className="max-w-2xl">
+            <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink-900 sm:text-5xl">
+              Cut the token tax.
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-500 sm:text-lg">
+              Paste a prompt in your own language. Get terse English that costs fewer
+              tokens — without dropping constraints, code, or negations.
+            </p>
+          </div>
+        )}
 
         <section
           aria-label="Compression controls"
-          className="mt-8 rounded-2xl border border-fog-300 bg-white p-3 shadow-[0_1px_2px_rgba(16,19,26,0.05),0_8px_24px_-12px_rgba(16,19,26,0.12)] sm:p-4"
+          className={`${
+            isExtension ? "" : "mt-8"
+          } rounded-2xl border border-fog-300 bg-white p-3 shadow-[0_1px_2px_rgba(16,19,26,0.05),0_8px_24px_-12px_rgba(16,19,26,0.12)] sm:p-4`}
         >
           <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
             <div className="flex flex-wrap items-end gap-x-5 gap-y-4">
@@ -415,7 +448,9 @@ export default function Playground() {
               onChange={(event) => setInput(event.target.value)}
               placeholder="Paste a prompt, or start from an example…"
               spellCheck={false}
-              className="min-h-64 w-full flex-1 resize-y bg-transparent px-4 py-4 text-[0.95rem] leading-relaxed text-ink-900 placeholder:text-ink-400 focus:outline-none sm:px-5"
+              className={`${
+                isExtension ? "min-h-44" : "min-h-64"
+              } w-full flex-1 resize-y bg-transparent px-4 py-4 text-[0.95rem] leading-relaxed text-ink-900 placeholder:text-ink-400 focus:outline-none sm:px-5`}
             />
 
             <div className="flex items-center justify-between gap-3 border-t border-fog-200 px-4 py-2.5 text-xs text-ink-500 sm:px-5">
@@ -427,6 +462,7 @@ export default function Playground() {
           </section>
 
           <section
+            ref={outputRef}
             aria-labelledby="output-heading"
             aria-busy={busy}
             className="flex flex-col rounded-2xl border border-fog-300 bg-white shadow-[0_1px_2px_rgba(16,19,26,0.05)]"
@@ -473,7 +509,9 @@ export default function Playground() {
               onChange={(event) => setOutput(event.target.value)}
               placeholder="Your compressed English prompt will appear here. You can edit it before copying."
               spellCheck={false}
-              className="min-h-64 w-full flex-1 resize-y bg-transparent px-4 py-4 text-[0.95rem] leading-relaxed text-ink-900 placeholder:text-ink-400 focus:outline-none sm:px-5"
+              className={`${
+                isExtension ? "min-h-44" : "min-h-64"
+              } w-full flex-1 resize-y bg-transparent px-4 py-4 text-[0.95rem] leading-relaxed text-ink-900 placeholder:text-ink-400 focus:outline-none sm:px-5`}
             />
 
             {hasOutput && !stale && translation === "partial" && (
@@ -546,16 +584,18 @@ export default function Playground() {
           </div>
         )}
 
-        <footer className="mt-12 space-y-1 text-xs leading-relaxed text-ink-400">
-          <p>
-            Instant mode runs entirely in your browser. AI mode sends your prompt only to the
-            provider you configure, using your own key.
-          </p>
-          <p>
-            Counts use o200k_base and cl100k_base; non-OpenAI models are approximate. Chat
-            template overhead is not included.
-          </p>
-        </footer>
+        {!isExtension && (
+          <footer className="mt-12 space-y-1 text-xs leading-relaxed text-ink-400">
+            <p>
+              Instant mode runs entirely in your browser. AI mode sends your prompt only to
+              the provider you configure, using your own key.
+            </p>
+            <p>
+              Counts use o200k_base and cl100k_base; non-OpenAI models are approximate. Chat
+              template overhead is not included.
+            </p>
+          </footer>
+        )}
       </main>
 
       <ApiKeyModal
