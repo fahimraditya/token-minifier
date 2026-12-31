@@ -22,6 +22,6 @@ export const PRESETS: Preset[] = [
     id: "email",
     label: "Verbose email",
     description: "Verbose Email Draft",
-    text: "Selamat pagi Bapak Budi, saya harap Anda baik-baik saja. Saya menulis email ini untuk menanyakan apakah Anda bisa menghadiri rapat tim pada hari Jumat pukul 10.00 pagi. Mohon konfirmasi kehadiran Anda sebelum hari Kamis. Terima kasih banyak atas perhatian dan kerja samanya.",
+    text: "Selamat pagi Bapak Budi, saya harap Anda baik-baik saja. Saya menulis email ini untuk menanyakan: apakah Anda bisa menghadiri rapat tim pada hari Jumat pukul 10.00 pagi? Mohon konfirmasi kehadiran Anda sebelum hari Kamis. Terima kasih banyak atas perhatian dan kerja samanya.",
   },
 ];
