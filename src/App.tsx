@@ -1,3 +1,5 @@
+import Playground from "./components/Playground";
+
 export default function App() {
-  return <main className="p-8 text-2xl font-semibold">Token Minifier</main>;
+  return <Playground />;
 }
